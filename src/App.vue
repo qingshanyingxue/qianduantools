@@ -1,6 +1,13 @@
 <script setup>
 import { RouterLink, RouterView } from "vue-router";
-
+const relatedLinks = {
+  图片处理网站: "https://qingshanyingxue.com/image/",
+  音乐环绕音效处理: "https://qingshanyingxue.com/music2/",
+  json处理: "https://qingshanyingxue.com/json/",
+  ppt制作: "https://qingshanyingxue.com/ppt/",
+  pdf视频处理: "https://qingshanyingxue.com/tools/",
+  前端工具: "https://qingshanyingxue.com/qianduantools/",
+};
 const tools = [
   { path: "/", icon: "🏠", name: "首页" },
   { path: "/json", icon: "📋", name: "JSON格式化" },
@@ -44,5 +51,47 @@ const tools = [
     <main class="main-content">
       <RouterView />
     </main>
+    <footer class="related-links">
+      <p style="color: #888; margin-bottom: 12px; font-size: 14px">相关工具</p>
+      <div class="related-links-grid">
+        <a
+          v-for="(url, name) in relatedLinks"
+          :key="name"
+          :href="url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="related-link-item"
+          >{{ name }}</a
+        >
+      </div>
+    </footer>
   </div>
 </template>
+<style scoped>
+.related-links {
+  margin-top: 30px;
+  padding: 20px;
+  background: #16213e;
+  border-radius: 16px;
+  text-align: center;
+}
+.related-links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.related-link-item {
+  padding: 8px 18px;
+  background: #2d2d44;
+  color: #aaa;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+.related-link-item:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+</style>
