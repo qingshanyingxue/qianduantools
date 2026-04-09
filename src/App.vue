@@ -36,21 +36,23 @@ const tools = [
 </script>
 
 <template>
-  <div class="app-container">
-    <aside class="sidebar">
-      <h1>🧰 前端工具箱</h1>
-      <ul class="nav-list">
-        <li v-for="tool in tools" :key="tool.path">
-          <RouterLink :to="tool.path">
-            <span>{{ tool.icon }}</span>
-            <span>{{ tool.name }}</span>
-          </RouterLink>
-        </li>
-      </ul>
-    </aside>
-    <main class="main-content">
-      <RouterView />
-    </main>
+  <div class="app">
+    <div style="display: flex">
+      <aside>
+        <h1>🧰 前端工具箱</h1>
+        <ul class="nav-list">
+          <li v-for="tool in tools" :key="tool.path">
+            <RouterLink :to="tool.path">
+              <span>{{ tool.icon }}</span>
+              <span>{{ tool.name }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+      </aside>
+      <main class="main-content">
+        <RouterView />
+      </main>
+    </div>
     <footer class="related-links">
       <p style="color: #888; margin-bottom: 12px; font-size: 14px">相关工具</p>
       <div class="related-links-grid">
